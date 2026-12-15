@@ -1,5 +1,7 @@
 # APZAL_OPREKER — Portofolio
 
+🌐 **Live:** https://zallxdpe.github.io/apzal-portofolio/
+
 Situs portofolio satu halaman untuk **Afzal Rafael Hafisul Haqi**, developer bot WhatsApp.
 HTML + CSS + JS tangan sendiri. Tanpa framework. Tanpa build step.
 
