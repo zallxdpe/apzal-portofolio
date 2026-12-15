@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afzal Rafael Hafisul Haqi — Developer Bot WhatsApp | APZAL_OPREKER</title>
+<meta name="description" content="Portofolio Afzal Rafael Hafisul Haqi (APZAL_OPREKER), developer bot WhatsApp. Bot otomatis pakai Node.js dan Baileys: auto-reply, sistem order, integrasi API, deploy 24 jam.">
+<meta name="author" content="Afzal Rafael Hafisul Haqi">
+<meta name="keywords" content="developer bot WhatsApp, jasa bot WhatsApp, Baileys, Node.js, APZAL_OPREKER, Afzal Rafael Hafisul Haqi">
+<meta name="theme-color" content="#08060C">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://zallxdpe.github.io/apzal-portofolio/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="APZAL_OPREKER">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Afzal Rafael Hafisul Haqi — Developer Bot WhatsApp">
+<meta property="og:description" content="Bot WhatsApp otomatis: auto-reply, sistem order, integrasi API. Dibikin pakai Node.js dan Baileys.">
+<meta property="og:url" content="https://zallxdpe.github.io/apzal-portofolio/">
+<meta property="og:image" content="https://zallxdpe.github.io/apzal-portofolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kartu profil APZAL_OPREKER, Afzal Rafael Hafisul Haqi, developer bot WhatsApp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Afzal Rafael Hafisul Haqi — Developer Bot WhatsApp">
+<meta name="twitter:description" content="Bot WhatsApp otomatis: auto-reply, sistem order, integrasi API. Node.js dan Baileys.">
+<meta name="twitter:image" content="https://zallxdpe.github.io/apzal-portofolio/assets/og.jpg">
+
+<style>
+/* ---------- fonts (self-hosted, latin subset) ---------- */
+@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/chakra-petch-600.woff2') format('woff2')}
+@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/chakra-petch-700.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/plus-jakarta-sans-400_700.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url('assets/fonts/jetbrains-mono-400_600.woff2') format('woff2')}
+
+/* ---------- tokens ---------- */
+:root{
+  --bg:#08060C;
+  --surface:#120E1A;
+  --surface-2:#191223;
+  --line:rgba(244,241,248,.09);
+  --line-2:rgba(244,241,248,.16);
+  --ink:#F4F1F8;
+  --ink-2:#A79FB8;
+  --ink-3:#6E6584;
+  --violet:#A52EEF;
+  --violet-deep:#5909AB;
+  --violet-soft:#C9A2FB;
+  --volt:#5C9DFF;
+  --shell:1240px;
+  --pad:20px;
+  --bleed:calc(max(0px, (100vw - var(--shell)) / 2) + var(--pad));
+  --d:'Chakra Petch',ui-sans-serif,system-ui,sans-serif;
+  --b:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --m:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+@media (min-width:900px){:root{--pad:40px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--b);font-size:16px;line-height:1.62;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--violet-soft);outline-offset:3px}
+::selection{background:var(--violet-deep);color:#fff}
+svg{display:block}
+
+.shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--surface);padding:12px 16px;border:1px solid var(--line-2)}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- header ---------- */
+.head{position:sticky;top:0;z-index:80;border-bottom:1px solid var(--line);background:rgba(8,6,12,.86);backdrop-filter:blur(12px)}
+.head-in{display:flex;align-items:center;gap:16px;min-height:62px}
+.mark{display:inline-flex;align-items:center;gap:9px;font-family:var(--d);font-weight:700;font-size:.94rem;letter-spacing:.005em}
+.mark svg{width:17px;height:17px;color:var(--violet)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:.88rem;color:var(--ink-2)}
+.nav a{position:relative;padding-block:5px;transition:color .2s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--violet);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.head .btn{margin-left:14px}
+.navbtn{display:none;margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:1px solid var(--line-2);color:var(--ink);cursor:pointer}
+.navbtn .x{display:none}
+.navbtn[aria-expanded="true"] .x{display:block}
+.navbtn[aria-expanded="true"] .b{display:none}
+
+@media (max-width:899px){
+  .js .head .btn{display:none}
+  .js .navbtn{display:flex}
+  .js .nav{
+    position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;align-items:flex-start;gap:0;
+    background:#0A0812;border-bottom:1px solid var(--line-2);padding:6px var(--pad) 18px;
+    display:none;
+  }
+  .js .nav[data-open="true"]{display:flex}
+  .js .nav a{width:100%;padding-block:14px;border-bottom:1px solid var(--line);font-size:1rem;color:var(--ink)}
+  .js .nav a::after{display:none}
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;
+  font-weight:600;font-size:.92rem;border:1px solid transparent;cursor:pointer;
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .14s var(--ease);
+}
+.btn svg{flex:none}
+.btn:active{transform:translateY(1px)}
+.btn--solid{background:var(--violet);color:#fff}
+.btn--solid:hover{background:#B84DF7}
+.btn--ghost{border-color:var(--line-2);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--violet);color:#fff}
+.btn--lg{min-height:60px;padding:0 26px;font-size:1rem}
+.btn .i{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr}
+.hero-body{padding-block:clamp(44px,7vw,84px) clamp(38px,5vw,64px);max-width:660px}
+.role{
+  display:flex;align-items:center;gap:10px;margin:0 0 18px;
+  font-family:var(--d);font-weight:600;font-size:clamp(.95rem,1.5vw,1.16rem);
+  color:var(--violet-soft);letter-spacing:.01em;
+}
+.role .rec{width:20px;height:14px;color:var(--violet)}
+.name{
+  margin:0;font-family:var(--d);font-weight:700;text-transform:uppercase;
+  font-size:clamp(2.05rem,7.4vw,4.5rem);line-height:.94;letter-spacing:-.015em;
+}
+.lede{margin:22px 0 0;font-size:clamp(1rem,1.6vw,1.14rem);color:var(--ink-2);max-width:44ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:grid;gap:0;margin:clamp(34px,5vw,52px) 0 0;border-top:1px solid var(--line)}
+.facts>div{display:grid;gap:4px;padding-block:13px;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--m);font-size:.72rem;letter-spacing:.04em;color:var(--ink-3);text-transform:lowercase}
+.facts dd{margin:0;font-size:.9rem;color:var(--ink-2)}
+@media (min-width:620px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .facts>div{border-bottom:0;border-right:1px solid var(--line);padding-right:18px}
+  .facts>div:last-child{border-right:0}
+}
+.hero-media{position:relative;margin-inline:calc(-1 * var(--pad));overflow:hidden;border-top:1px solid var(--line)}
+.hero-media img{width:100%;height:auto}
+.hero-media::after{
+  content:'';position:absolute;inset:auto 0 0 0;height:38%;
+  background:linear-gradient(to top,rgba(8,6,12,.92),rgba(8,6,12,0));
+}
+.hero-media .grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:stretch;min-height:clamp(620px,88vh,900px)}
+  .hero-body{padding-right:clamp(24px,4vw,64px);padding-block:clamp(48px,6vh,72px);align-self:center}
+  .hero-media{
+    margin-inline:0;margin-right:calc(-1 * var(--bleed));
+    border-top:0;border-left:1px solid var(--line-2);position:relative;
+  }
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(60px,7.5vw,116px);border-top:1px solid var(--line)}
+.h2{margin:0;font-family:var(--d);font-weight:600;text-transform:uppercase;font-size:clamp(1.6rem,4.2vw,2.75rem);line-height:1.02;letter-spacing:-.008em}
+.sec-head{display:grid;gap:14px;max-width:620px;margin-bottom:clamp(32px,4.4vw,58px)}
+.sec-head p{margin:0;color:var(--ink-2)}
+.cols{display:grid;gap:clamp(30px,4.4vw,64px)}
+@media (min-width:900px){
+  .cols--about{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center}
+  .cols--skill{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .cols--contact{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+}
+.prose p{margin:0 0 16px;color:var(--ink-2);max-width:56ch}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--ink);font-weight:600}
+
+.frame{position:relative;margin:0;overflow:hidden;border:1px solid var(--line-2);background:var(--surface)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.frame:hover img{transform:scale(1.035)}
+.frame--square{aspect-ratio:1/1}
+.frame .badge{position:absolute;top:14px;left:14px;width:22px;height:22px;color:var(--violet-soft);pointer-events:none}
+
+.meta{display:grid;gap:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.meta>div{display:flex;gap:18px;padding-block:11px;border-bottom:1px solid var(--line);font-size:.9rem}
+.meta dt{flex:none;width:86px;font-family:var(--m);font-size:.74rem;color:var(--ink-3);padding-top:2px}
+.meta dd{margin:0;color:var(--ink-2)}
+
+.stack{display:grid;gap:0;margin:0;border-top:1px solid var(--line)}
+.stack>div{display:grid;gap:3px;padding-block:17px;border-bottom:1px solid var(--line)}
+@media (min-width:560px){
+  .stack>div{grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:22px;align-items:baseline}
+}
+.stack dt{font-family:var(--d);font-weight:600;font-size:1.04rem;transition:color .2s var(--ease)}
+.stack>div:hover dt{color:var(--violet-soft)}
+.stack dd{margin:0;color:var(--ink-2);font-size:.93rem}
+
+.term-wrap{display:grid;gap:16px;align-self:start}
+.term{border:1px solid var(--line-2);background:var(--surface)}
+.term-note{margin:0;padding-left:14px;border-left:1px solid var(--line-2);font-family:var(--m);font-size:.74rem;line-height:1.7;color:var(--ink-3)}
+.term-bar{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--m);font-size:.72rem;color:var(--ink-3)}
+.term-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--violet);flex:none}
+.term-bar .file{margin-left:auto;color:var(--ink-3)}
+.term pre{margin:0;padding:18px 16px;overflow-x:auto;font-family:var(--m);font-size:.79rem;line-height:1.9;color:var(--ink-2)}
+.term .p{color:var(--ink-3)}
+.term .c{color:var(--ink)}
+.term .ok{color:var(--violet-soft)}
+.term .k{color:var(--volt)}
+
+.offers{list-style:none;margin:0;padding:0}
+.offer{display:grid;gap:8px;padding-block:clamp(20px,2.8vw,32px);border-top:1px solid var(--line)}
+.offers .offer:last-child{border-bottom:1px solid var(--line)}
+@media (min-width:820px){
+  .offer{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:34px;align-items:start;padding-block:clamp(24px,3vw,38px)}
+}
+.offer h3{margin:0;font-family:var(--d);font-weight:600;font-size:clamp(1.2rem,2.5vw,1.8rem);line-height:1.12;transition:color .2s var(--ease)}
+.offer:hover h3{color:var(--violet-soft)}
+.offer p{margin:0;color:var(--ink-2);max-width:56ch}
+.offer-note{display:inline-block;margin-top:10px;font-family:var(--m);font-size:.72rem;color:var(--violet-soft)}
+.offer--pick{position:relative;padding-left:20px}
+.offer--pick::before{content:'';position:absolute;left:0;top:clamp(20px,2.8vw,32px);bottom:clamp(20px,2.8vw,32px);width:2px;background:var(--violet)}
+
+/* gallery */
+.gal{display:grid;gap:clamp(14px,2.2vw,26px);grid-template-columns:1fr}
+@media (min-width:1000px){
+  .gal{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .g-a{grid-column:1 / 9;grid-row:1}
+  .g-b{grid-column:9 / 13;grid-row:1;margin-top:58px}
+  .g-c{grid-column:3 / 13;grid-row:2;margin-top:clamp(18px,2.6vw,40px)}
+}
+.g-a{aspect-ratio:16/9}
+.g-b{aspect-ratio:1/1}
+.brand-tile{
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,4vw,40px);
+  min-height:clamp(160px,20vw,230px);padding:clamp(24px,3.4vw,40px);
+  border:1px solid var(--line-2);
+  background:linear-gradient(138deg,#2C0B50 0%,#160B26 58%,#120E1A 100%);
+}
+.brand-tile svg{width:clamp(52px,6.2vw,84px);height:auto;color:var(--violet-soft);flex:none}
+.brand-tile b{font-family:var(--d);font-weight:700;font-size:clamp(1.35rem,4.4vw,2.7rem);letter-spacing:-.01em}
+.brand-tile small{display:block;margin-top:8px;font-family:var(--m);font-size:.72rem;color:var(--violet-soft)}
+
+/* contact */
+.contact-big{margin:0 0 16px;font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(1.75rem,5.4vw,3.1rem);line-height:1.02;letter-spacing:-.012em}
+.social{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.social a{display:flex;align-items:center;gap:14px;padding-block:15px;border-bottom:1px solid var(--line);transition:background .2s var(--ease),padding-left .24s var(--ease)}
+.social a:hover{background:var(--surface);padding-left:10px}
+.social .ico{width:19px;height:19px;flex:none;color:var(--ink-3);transition:color .2s var(--ease)}
+.social a:hover .ico{color:var(--violet-soft)}
+.social .nm{font-weight:600;font-size:.95rem}
+.social .hd{margin-left:auto;font-family:var(--m);font-size:.76rem;color:var(--ink-3);text-align:right}
+.social .ar{width:15px;height:15px;flex:none;color:var(--ink-3);transition:transform .24s var(--ease),color .2s var(--ease)}
+.social a:hover .ar{transform:translate(3px,-3px);color:var(--ink)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding-block:30px 40px}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;font-size:.84rem;color:var(--ink-3)}
+.foot-in .mark svg{width:15px;height:15px}
+.foot-in .mono{font-family:var(--m);font-size:.74rem;margin-left:auto}
+
+/* ---------- entrance (runs once, on load) ---------- */
+.rise{opacity:0;transform:translateY(14px);animation:rise .75s var(--ease) forwards}
+.d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}.d4{animation-delay:.28s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;animation:none}
+  .frame img,.social a,.social .ar,.btn,.nav a::after,.offer:hover h3{transition:none}
+  .frame:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#tentang">Lewati ke konten</a>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M3 8.2 7.3 11.2 12 4.4l4.7 6.8L21 8.2 19.3 19H4.7z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1.5 7.6 5 11.2 11 2.4"/><path d="M9.5 7.6 13 11.2 19.5 2.4"/>
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.61.13-.13.35-.35.52-.52.17-.17.23-.3.35-.5.12-.2.06-.37-.03-.52-.09-.15-.67-1.6-.91-2.19-.24-.58-.49-.5-.67-.51h-.56c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.89 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/>
+  </symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/>
+  </symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2.16c3.2 0 3.58.02 4.85.07 1.17.06 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.06 1.17-.26 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.07.36-2.24.41-1.27.06-1.65.07-4.86.07s-3.59-.02-4.86-.07c-1.17-.06-1.82-.26-2.24-.42-.57-.22-.96-.48-1.38-.9-.42-.42-.69-.82-.9-1.38-.16-.42-.36-1.07-.42-2.24-.04-1.26-.06-1.65-.06-4.84s.02-3.59.06-4.86c.06-1.17.26-1.81.42-2.23.21-.57.48-.96.9-1.38.42-.42.81-.69 1.38-.9.42-.17 1.05-.36 2.22-.42 1.27-.05 1.65-.06 4.86-.06M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.77.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13-.67-.67-1.34-1.08-2.13-1.38-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/>
+  </symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M24 12.07C24 5.44 18.63.07 12 .07S0 5.44 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.88v2.25h3.33l-.53 3.47h-2.8v8.38C19.61 23.02 24 18.06 24 12.07z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 17 17 7"/><path d="M9 7h8v8"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M3.5 8h17M3.5 16h17"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>
+  </symbol>
+</svg>
+
+<header class="head">
+  <div class="shell head-in">
+    <a class="mark" href="#top" aria-label="APZAL_OPREKER, ke atas">
+      <svg aria-hidden="true"><use href="#i-crown"/></svg>
+      <span>APZAL_OPREKER</span>
+    </a>
+
+    <button class="navbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu">
+      <svg class="b" width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="x" width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <nav class="nav" id="menu" aria-label="Menu utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <a class="btn btn--solid" href="https://wa.me/6285185071574" target="_blank" rel="noopener">
+      <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>
+      Chat WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="shell">
+      <div class="hero-grid">
+        <div class="hero-body">
+          <p class="role rise d1">
+            <svg class="rec" aria-hidden="true"><use href="#i-check"/></svg>
+            Developer bot WhatsApp
+          </p>
+          <h1 class="name rise d2" id="hero-name">Afzal Rafael<br>Hafisul Haqi</h1>
+          <p class="lede rise d3">
+            Aku bikin bot yang balas chat sendiri, catat pesanan, dan jalan terus.
+            Dibangun pakai Node.js dan Baileys. Kamu tidur, bot tetap kerja.
+          </p>
+          <div class="cta-row rise d4">
+            <a class="btn btn--solid" href="https://wa.me/6285185071574" target="_blank" rel="noopener">
+              <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>
+              Chat WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="#layanan">Lihat layanan</a>
+          </div>
+
+          <dl class="facts rise d4">
+            <div><dt>fokus</dt><dd>Bot WhatsApp, CS otomatis, sistem order</dd></div>
+            <div><dt>stack</dt><dd>Node.js, Baileys, REST API</dd></div>
+            <div><dt>status</dt><dd>Terbuka untuk proyek baru</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/hero.jpg" width="666" height="1245" alt="Sosok berjaket hitam dengan masker pixel di jalan kota malam, berlatar lampu neon" fetchpriority="high" decoding="async">
+          <span class="grain" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TENTANG ================= -->
+  <section class="sec" id="tentang" aria-labelledby="h-tentang">
+    <div class="shell">
+      <div class="cols cols--about">
+        <div class="prose">
+          <h2 class="h2" id="h-tentang">Tentang</h2>
+          <p style="margin-top:22px">
+            Aku <strong>Afzal</strong>, developer bot WhatsApp. Kerjaanku bikin bot yang siap
+            dipakai: balas chat sendiri, catat pesanan, kirim rekap otomatis. Rapi, dan tidak
+            gampang mati.
+          </p>
+          <p>
+            Di luar bot, aku juga main di <strong>desain visual digital</strong>. Aset, poster,
+            tampilan. Bikin proyek kelihatan enak dilihat, bukan cuma jalan.
+          </p>
+
+          <dl class="meta">
+            <div><dt>nama</dt><dd>Afzal Rafael Hafisul Haqi</dd></div>
+            <div><dt>alias</dt><dd>APZAL_OPREKER</dd></div>
+            <div><dt>peran</dt><dd>Developer bot WhatsApp</dd></div>
+            <div><dt>basis</dt><dd>Indonesia</dd></div>
+          </dl>
+        </div>
+
+        <figure class="frame frame--square">
+          <img src="assets/avatar.jpg" width="900" height="900" loading="lazy" decoding="async"
+               alt="Ilustrasi avatar APZAL_OPREKER: sosok bergaya anime dengan mahkota dan tulisan nama APZAL_OPREKER">
+          <svg class="badge" aria-hidden="true"><use href="#i-crown"/></svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEAHLIAN ================= -->
+  <section class="sec" id="keahlian" aria-labelledby="h-keahlian">
+    <div class="shell">
+      <div class="sec-head">
+        <h2 class="h2" id="h-keahlian">Keahlian</h2>
+        <p>Bagian teknis yang aku pakai tiap hari buat bikin bot jalan.</p>
+      </div>
+
+      <div class="cols cols--skill">
+        <dl class="stack">
+          <div><dt>Node.js</dt><dd>Runtime utama. Bot, API, sampai tugas terjadwal.</dd></div>
+          <div><dt>Baileys</dt><dd>Sambung ke WhatsApp langsung, tanpa buka browser.</dd></div>
+          <div><dt>Manajemen sesi</dt><dd>Simpan dan pulihkan sesi. Satu server, banyak nomor.</dd></div>
+          <div><dt>Auto-reply</dt><dd>Balasan otomatis, keyword, dan menu. Bot jawab dulu, kamu nanti.</dd></div>
+          <div><dt>Integrasi API</dt><dd>Sambung bot ke Google Sheet, database, atau payment.</dd></div>
+          <div><dt>Deployment</dt><dd>Naik ke VPS atau cloud. Jalan terus, restart sendiri.</dd></div>
+        </dl>
+
+        <div class="term-wrap">
+        <div class="term">
+          <div class="term-bar">
+            <span class="dot" aria-hidden="true"></span>
+            <span>terminal</span>
+            <span class="file">bot.js</span>
+          </div>
+<pre><code><span class="p">$</span> <span class="c">npm i @whiskeysockets/baileys</span>
+<span class="p">$</span> <span class="c">node bot.js</span>
+<span class="k">[wa]</span>  sesi siap
+<span class="k">[wa]</span>  masuk    ".menu"
+<span class="ok">[wa]</span>  <span class="ok">balas terkirim</span>   118ms
+<span class="k">[wa]</span>  masuk    ".order kopi 2"
+<span class="ok">[bot]</span>  <span class="ok">pesanan tercatat</span>   #0148
+<span class="k">[bot]</span>  auto-reply standby
+<span class="k">[bot]</span>  uptime  12j 07m</code></pre>
+        </div>
+        <p class="term-note">Log contoh. Bot di-deploy ke server, jadi tetap jalan walau HP mati.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAYANAN ================= -->
+  <section class="sec" id="layanan" aria-labelledby="h-layanan">
+    <div class="shell">
+      <div class="sec-head">
+        <h2 class="h2" id="h-layanan">Layanan</h2>
+        <p>Empat hal yang paling sering diminta. Semua bisa disesuaikan sama kebutuhanmu.</p>
+      </div>
+
+      <!-- Ganti kalimat di tiap baris dengan studi kasus asli kalau sudah ada. -->
+      <ul class="offers">
+        <li class="offer offer--pick">
+          <h3>Bot WhatsApp otomatis</h3>
+          <div>
+            <p>Menu, keyword, balasan cepat. Bot urus chat sendiri, siang malam.</p>
+            <span class="offer-note">mulai dari sini</span>
+          </div>
+        </li>
+        <li class="offer">
+          <h3>Sistem order dan katalog</h3>
+          <p>Pesanan masuk rapi: item, jumlah, total. Rekap otomatis, tanpa hitung manual.</p>
+        </li>
+        <li class="offer">
+          <h3>CS bot dan alih chat</h3>
+          <p>Bot jawab duluan. Kalau chat-nya rumit atau penting, langsung dialihkan ke kamu.</p>
+        </li>
+        <li class="offer">
+          <h3>Integrasi dan deploy</h3>
+          <p>Sambung bot ke API, Google Sheet, atau payment. Naik ke server, pantau dari jauh.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= GALERI ================= -->
+  <section class="sec" id="galeri" aria-labelledby="h-galeri">
+    <div class="shell">
+      <div class="sec-head">
+        <h2 class="h2" id="h-galeri">Galeri</h2>
+        <p>Tiga potongan yang mewakili kerjaan ini. Dua foto, satu identitas.</p>
+      </div>
+
+      <div class="gal">
+        <figure class="frame g-a">
+          <img src="assets/aura.jpg" width="1176" height="660" loading="lazy" decoding="async"
+               alt="Karakter anime berambut putih dengan efek petir ungu dan biru">
+        </figure>
+
+        <figure class="frame frame--square g-b">
+          <img src="assets/hero-detail.jpg" width="400" height="400" loading="lazy" decoding="async"
+               alt="Detail potret: topi hitam berlogo, masker LED biru muda, dan jaket hitam sambil memegang ponsel">
+        </figure>
+
+        <div class="brand-tile g-c">
+          <svg aria-hidden="true"><use href="#i-crown"/></svg>
+          <div>
+            <b>APZAL_OPREKER</b>
+            <small>Afzal Rafael Hafisul Haqi · bot WhatsApp</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAK ================= -->
+  <section class="sec" id="kontak" aria-labelledby="h-kontak">
+    <div class="shell">
+      <div class="cols cols--contact">
+        <div>
+          <h2 class="h2" id="h-kontak">Kontak</h2>
+          <p class="contact-big" style="margin-top:20px">Butuh bot?<br>Kirim pesan.</p>
+          <p class="prose" style="margin:0 0 28px;color:var(--ink-2);max-width:46ch">
+            WhatsApp paling cepat. Kalau mau lihat keseharian proyeknya, mampir ke TikTok.
+          </p>
+          <a class="btn btn--solid btn--lg" href="https://wa.me/6285185071574" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>
+            Chat WhatsApp · 0851-8507-1574
+          </a>
+        </div>
+
+        <ul class="social">
+          <li>
+            <a href="https://wa.me/6285185071574" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+              <span class="nm">WhatsApp</span>
+              <span class="hd">0851-8507-1574</span>
+              <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@apzal_" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg>
+              <span class="nm">TikTok</span>
+              <span class="hd">@apzal_</span>
+              <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/apzal" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>
+              <span class="nm">Instagram</span>
+              <span class="hd">@apzal</span>
+              <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/search/top?q=kie%20apzal" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg>
+              <span class="nm">Facebook</span>
+              <span class="hd">@kie apzal</span>
+              <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <span class="mark">
+      <svg aria-hidden="true"><use href="#i-crown"/></svg>
+      <span>APZAL_OPREKER</span>
+    </span>
+    <span>Afzal Rafael Hafisul Haqi · Developer bot WhatsApp</span>
+    <span class="mono">© 2026</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Afzal Rafael Hafisul Haqi",
+  "alternateName": "APZAL_OPREKER",
+  "jobTitle": "Developer Bot WhatsApp",
+  "description": "Developer bot WhatsApp. Bikin bot otomatis pakai Node.js dan Baileys: auto-reply, sistem order, integrasi API.",
+  "url": "https://zallxdpe.github.io/apzal-portofolio/",
+  "image": "https://zallxdpe.github.io/apzal-portofolio/assets/og.jpg",
+  "knowsAbout": ["Bot WhatsApp", "Node.js", "Baileys", "Otomasi chat", "Integrasi API"],
+  "sameAs": [
+    "https://www.tiktok.com/@apzal_",
+    "https://www.instagram.com/apzal"
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  var btn = document.querySelector('.navbtn');
+  var nav = document.getElementById('menu');
+  if (!btn || !nav) return;
+
+  function close() {
+    btn.setAttribute('aria-expanded', 'false');
+    nav.setAttribute('data-open', 'false');
+  }
+  function toggle() {
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav.setAttribute('data-open', String(!open));
+  }
+
+  btn.addEventListener('click', toggle);
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 900) close();
+  });
+})();
+</script>
+</body>
+</html>
